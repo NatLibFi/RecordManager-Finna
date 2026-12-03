@@ -1539,6 +1539,7 @@ class Lido extends \RecordManager\Base\Record\Lido
     protected function parseLidoDateRange($input)
     {
         $input = trim(strtolower($input));
+        $input = str_replace(['–', '—'], '-', $input);
 
         $dateMappings = [
             'kivikausi' => ['-8600-01-01T00:00:00Z', '-1501-12-31T23:59:59Z'],
